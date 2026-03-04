@@ -1,0 +1,27 @@
+# n8n Event Reminder Automation
+this was my first automation project 
+This project automates event registration and reminder emails using **n8n automation**.
+
+## Features
+
+* User registers through HTML form
+* Webhook receives registration
+* AI Agent generates confirmation email
+* Gmail sends confirmation message
+* Reminder email can be sent before the meeting
+
+## Technologies
+
+* n8n
+* HTML
+* CSS
+* AI Agent
+* Gmail API
+
+## Workflow
+
+Webhook → AI Agent → Gmail
+
+## Use Case
+
+Automated event registration system for webinars or workshops.

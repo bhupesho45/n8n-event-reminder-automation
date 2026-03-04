@@ -1,0 +1,127 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "event-register",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "caa2fbe6-dd0b-42b3-be8a-76fbf52d74b5",
+      "name": "Webhook",
+      "webhookId": "0878b902-8a8c-4cd1-b9dd-637e6850b02a"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Mr {{ $json.body.name }}\n\n{{ $json.body.email }}\n{{ $json.body.date }}{{ $json.body.time }}{{ $json.body.time }}{{ $json.webhookUrl }} add some greeting and give good mail that registarion si successfull in 50 word neatly and at last mention about link pls open the link in particular time given thank u omygood institutions\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "371d083b-c030-46ca-bdcd-7e29ec8bd527",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "8ec240bd-ee49-4cb4-b7bb-5cdc6a832b8a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gocbVvXfgXpFjSrh",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "Event Registration Confirmation",
+        "message": "={{$json.output}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "bff67a51-e2ee-4024-a53f-44162289798c",
+      "name": "Send a message",
+      "webhookId": "42bbd71d-9f3d-4b3f-a873-d60dc4f4d644",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "xAzByMvVpsZSHWeD",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e86814ba-d662-4948-965d-a29a87b44a9c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8e0cf72934cf8051d9e6ca8b4594242842fe0303923cb46f33be3b96044bff73"
+  },
+  "id": "SY2OqElSggkkno67",
+  "tags": []
+}
